@@ -1,0 +1,23 @@
+[package]
+name = "steam-image-finder"
+version = "1.0.0"
+description = "Retrouve et copie les images du cache de ta bibliothèque Steam"
+edition = "2024"
+license = "MIT"
+authors = ["Suussonic"]
+readme = "README.md"
+
+[dependencies]
+anyhow = "1.0.105"
+clipboard-win = "5.4.3"
+eframe = "0.37.0"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png"] }
+rfd = "0.18.0"
+
+[profile.release]
+lto = true
+opt-level = 3
+strip = true
+
+[build-dependencies]
+winresource = "0.1.34"
